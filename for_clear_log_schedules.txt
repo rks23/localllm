@@ -1,0 +1,3 @@
+$Action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-File D:\Ollama\Clear-OllamaLogs.ps1"
+$Trigger = New-ScheduledTaskTrigger -Daily -At 2:00AM
+Register-ScheduledTask -TaskName "OllamaCleanup" -Action $Action -Trigger $Trigger -User "SYSTEM"
